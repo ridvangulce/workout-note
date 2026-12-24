@@ -135,6 +135,8 @@ npm run test:watch       # Watch mode
 npm run test:coverage    # Coverage report
 ```
 
+`npm test` deletes data before every test, so it only runs when the database name in `DATABASE_URL` ends with `_test`.
+
 **Test Results:**
 ```
 ✅ 12/12 tests passing (100%)
@@ -284,6 +286,8 @@ npm test                 # Tüm testleri çalıştır
 npm run test:watch       # İzleme modu
 npm run test:coverage    # Kapsam raporu
 ```
+
+`npm test` her testten önce verileri siler; bu yüzden yalnızca `DATABASE_URL` içindeki veritabanı adı `_test` ile bitiyorsa çalışır.
 
 **Test Sonuçları:**
 ```

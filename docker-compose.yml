@@ -8,7 +8,8 @@ services:
       POSTGRES_PASSWORD: workout
       POSTGRES_DB: workout_db
     ports:
-      - "5432:5432"
+      # Only reachable from this machine: the credentials below are public.
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       # Schema is loaded automatically on first boot (empty volume), in filename order.

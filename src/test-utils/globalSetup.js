@@ -1,6 +1,8 @@
+require("dotenv").config();
 const fs = require("fs");
 const path = require("path");
 const { Pool } = require("pg");
+const assertTestDatabase = require("./assertTestDatabase");
 
 // Jest globalSetup: runs once before the whole test run.
 // Ensures the target database exists AND has the schema loaded so that
@@ -14,6 +16,8 @@ module.exports = async function globalSetup() {
             "[test globalSetup] DATABASE_URL is not set — cannot prepare the test database."
         );
     }
+
+    assertTestDatabase(connectionString);
 
     const isLocal =
         connectionString.includes("localhost") ||
