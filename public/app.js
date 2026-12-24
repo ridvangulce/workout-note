@@ -170,6 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (settingsProfileForm) {
         settingsProfileForm.addEventListener('submit', handleUpdateProfile);
     }
+    const settingsPasswordForm = document.getElementById('settingsPasswordForm');
     if (settingsPasswordForm) {
         settingsPasswordForm.addEventListener('submit', handleUpdatePassword);
     }
