@@ -43,7 +43,7 @@
 
             if (!routineId && !workoutId) {
                 alert('No routine or workout specified');
-                window.location.href = '/dashboard.html';
+                window.location.href = '/dashboard';
                 return;
             }
 
@@ -250,7 +250,7 @@
 
                     if (res.ok) {
                         alert(I18N.t(workoutId ? 'workout_updated' : 'workout_saved'));
-                        window.location.href = '/dashboard.html';
+                        window.location.href = '/dashboard';
                     } else {
                         const err = await res.json();
                         alert('Failed: ' + (err.error || err.message));
