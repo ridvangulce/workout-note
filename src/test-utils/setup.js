@@ -1,4 +1,8 @@
 require('dotenv').config();
+const assertTestDatabase = require('./assertTestDatabase');
+
+assertTestDatabase(process.env.DATABASE_URL || process.env.POSTGRES_URL);
+
 const pool = require('../config/db');
 
 // Clean database before each test
